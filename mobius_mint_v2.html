@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Möbius Drive + Mint Prep + Fractal Art</title>
+<style>
+:root{--bg:#070b14;--cd:#0e1524;--ln:#1e2a44;--cy:#22d3ee;--pu:#a78bfa;--gr:#34d399;--ro:#fb7185;--tx:#e5e7eb;--mu:#8a96ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 560px at 15% -10%,#15233f,transparent),var(--bg);color:var(--tx);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ln)}
+h1{margin:0;font-size:17px;letter-spacing:.12em;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav button,.b{background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+nav button.on,.b:hover{border-color:var(--cy);color:var(--cy)}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.c h2{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:var(--pu)}
+.st{position:relative;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--ln);overflow:hidden;background:#000}
+.st video,.st canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reg{font-size:18px;letter-spacing:.2em;text-align:center;color:var(--pu);padding:10px;border:1px solid var(--ln);border-radius:8px;background:#0a1020}
+.k{color:var(--mu);font-size:11px}.v{font-size:16px}
+.box{border:1px dashed var(--ro);border-radius:10px;padding:10px;color:#fecdd3;background:#2a0f1860}
+.box b{color:var(--ro)}
+input[type=text],input[type=number],textarea{width:100%;background:#0a1020;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px;font:inherit}
+textarea{min-height:70px;resize:vertical}label{display:block;margin:8px 0 3px;color:var(--mu);font-size:11px}
+.ok{color:var(--gr)}.no{color:var(--ro)}
+.sv{border:1px solid var(--ln);border-radius:10px;padding:10px;display:grid;gap:4px}
+.sv a{color:var(--cy)}
+#ft canvas{width:100%;border-radius:8px;cursor:pointer;border:1px solid var(--ln)}select{background:#0a1020;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px;font:inherit}pre{margin:0;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;background:#0a1020;border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:12px}
+.hid{display:none}
+</style></head><body>
+<header><h1>MÖBIUS-3 + FRACTAL ART + MINT PREP</h1><nav class="row"><button id="n1" class="on">Möbius Drive</button><button id="n3">Fractal Art</button><button id="n2">Mint Prep</button></nav></header>
+<main>
+<section id="t1" class="g" style="grid-template-columns:2fr 1fr">
+ <div style="display:grid;gap:12px">
+  <div class="st"><video id="vid" loop muted playsinline></video><canvas id="mc"></canvas></div>
+  <div class="c"><div class="row">
+   <button class="b" id="bp">Pause</button><button class="b" id="br">Reverse overlay</button>
+   <span class="k">Inject trit:</span><button class="b" data-t="1">+1</button><button class="b" data-t="0">0</button><button class="b" data-t="-1">-1</button>
+   <span class="k">Speed</span><input type="range" id="sp" min="0.1" max="3" step="0.1" value="1"><span id="spv">1.0x</span>
+  </div>
+  <div class="row" style="margin-top:8px"><span class="k">Optional background video from your own computer:</span><input type="file" id="vf" accept="video/*"></div></div>
+ </div>
+ <div style="display:grid;gap:12px;align-content:start">
+  <div class="c"><h2>16-TRIT REGISTER (BALANCED TERNARY)</h2><div class="reg" id="reg"></div>
+   <div class="row" style="margin-top:8px;justify-content:space-between"><div><div class="k">VALUE</div><div class="v ok" id="dv"></div></div><div><div class="k">NEGATED</div><div class="v no" id="iv"></div></div></div></div>
+  <div class="c"><h2>MEASURED LIVE</h2><div class="row" style="justify-content:space-between">
+   <div><div class="k">FPS</div><div class="v" id="fps">-</div></div><div><div class="k">PULSES</div><div class="v" id="np">-</div></div>
+   <div><div class="k">SEAM CROSSINGS</div><div class="v" id="cx">0</div></div><div><div class="k">SIGN FLIPS</div><div class="v" id="fl">0</div></div></div></div>
+  <div class="box"><b>Concept only, not implemented:</b> this is a visual model of a sign flip on a loop. It does not store data, is not a drive, and does not analyze video. The video is just a background.</div>
+ </div>
+</section>
+
+<section id="t2" class="hid" style="display:none;gap:14px">
+ <div class="g">
+  <div class="c"><h2>1. YOUR FILE</h2>
+   <input type="file" id="mf"><div class="k" id="fi" style="margin-top:6px">No file chosen.</div>
+   <label>Name</label><input type="text" id="mn"><label>Description</label><textarea id="md"></textarea>
+   <label>Attributes, one per line as trait: value</label><textarea id="ma"></textarea>
+   <label>License text (what buyers may do with the file)</label><input type="text" id="ml">
+   <label>File URL after you upload it (ipfs:// or https://)</label><input type="text" id="mu" placeholder="ipfs://...">
+   <label>Suggested royalty % (a request; marketplaces may not enforce it)</label><input type="number" id="mr" min="0" max="50" step="0.5" value="0">
+  </div>
+  <div class="c"><h2>2. CHECKS (PASS / FAIL)</h2><div id="ck"></div><div id="rd" style="margin:8px 0;font-size:15px"></div>
+   <h2>3. METADATA JSON</h2><pre id="mj"></pre>
+   <div class="row" style="margin-top:8px"><button class="b" id="cp">Copy JSON</button><button class="b" id="dl">Download metadata.json</button></div></div>
+ </div>
+ <div class="box"><b>Does NOT do:</b> mint, connect a wallet, sign, pay fees, or upload to IPFS or Arweave. It hashes your file on this device and writes the metadata file. Minting happens on a service below, with your own wallet. Never type a seed phrase anywhere.</div>
+ <div class="c"><h2>WALLET</h2><div class="sv"><b>Coinbase Wallet</b><span class="k">Renamed back from Base App in Sept 2026 (press reports). Self-custody; no Coinbase account needed to create one.</span><a href="https://www.coinbase.com/wallet/downloads" target="_blank" rel="noopener">coinbase.com/wallet/downloads</a></div></div>
+ <div class="c"><h2>MINTING SERVICES (INFO FROM A NOV 2026 GUIDE; LINKS NOT TESTED)</h2><div class="g" id="sv"></div></div>
+ <div class="box"><b>Closed or moved:</b> Foundation (offline Apr 2026), Nifty Gateway (closed Apr 2026), Zora NFTs (now coins; NFT docs marked legacy). Fees marked "not verified" were not found: read the service fee page before deploying.</div>
+</section>
+<section id="t3" class="g" style="display:none">
+ <div class="c"><h2>FRACTAL ART</h2><canvas id="fc" width="512" height="512" style="width:100%;aspect-ratio:1;border-radius:10px;background:#000"></canvas><div class="k" id="fst" style="margin-top:6px"></div></div>
+ <div style="display:grid;gap:12px;align-content:start">
+  <div class="c"><h2>SEED (SAME SEED = SAME IMAGE)</h2><div class="row"><input type="text" id="fs" style="flex:1;width:auto"><button class="b" id="frn">Render</button></div>
+   <div class="row" style="margin:8px 0"><span class="k">Size</span><select id="fz"><option>512</option><option>1024</option></select><button class="b" id="fro">Roll 6 new</button></div>
+   <div id="ft" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div></div>
+  <div class="c"><h2>ATTRIBUTES (AUTO-FILLED FROM THE SEED)</h2><textarea id="fa" readonly style="min-height:120px"></textarea>
+   <div class="row" style="margin-top:8px"><button class="b" id="fsend">Download PNG + send to Mint Prep</button></div></div>
+  <div class="box"><b>Does NOT do:</b> guarantee a one-of-a-kind image. Duplicates are only checked against images sent from this page in this session, not other collections or the chain. A seed reproduces its image only in this file version (see the Generator line). You still upload the downloaded PNG to IPFS or Arweave yourself.</div>
+ </div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),TAU=Math.PI*2;
+// ---------- tabs
+function tab(n){for(const i of [1,2,3]){$('t'+i).style.display=n==i?'grid':'none';$('n'+i).className=n==i?'on':''}}
+$('n1').onclick=()=>tab(1);$('n2').onclick=()=>tab(2);$('n3').onclick=()=>tab(3);
+// ---------- Möbius engine
+const C=$('mc'),X=C.getContext('2d');let W=0,H=0;const dpr=window.devicePixelRatio||1;
+const S={tr:Array(16).fill(0),pl:[],run:1,dir:1,sp:1,fl:0,cx:0,a:0};
+for(let i=0;i<12;i++)S.pl.push({u:i/12*TAU,p:i%3-1,k:.8+(i%4)*.1});
+const ch=t=>t>0?'+':t<0?'-':'0';
+function reg(){$('reg').textContent=S.tr.map(ch).join('').match(/.{4}/g).join(' ');let v=0;for(const t of S.tr)v=v*3+t;const n=0-v;
+ $('dv').textContent=(v>=0?'+':'')+v.toLocaleString();$('iv').textContent=(n>=0?'+':'')+n.toLocaleString()}
+function push(t){S.tr.shift();S.tr.push(t);reg()}
+function rs(){const r=C.getBoundingClientRect();W=r.width;H=r.height;C.width=W*dpr;C.height=H*dpr;X.setTransform(dpr,0,0,dpr,0,0)}
+function P(u,v,r,w){const R=r+v*w*Math.cos(u/2);return[R*Math.cos(u),R*Math.sin(u),v*w*Math.sin(u/2)]}
+function pr(p,cx,cy){const c=Math.cos(S.a),s=Math.sin(S.a),x=p[0]*c-p[1]*s,y=p[0]*s+p[1]*c,z=p[2],ct=Math.cos(1),st=Math.sin(1);return[cx+x,cy+y*ct-z*st,y*st+z*ct]}
+function cross(p){S.cx++;if(p.p!==0){p.p=-p.p;S.fl++;push(p.p)}}
+let last=performance.now(),fc=0,ft=last;
+function frame(now){const dt=Math.min((now-last)/1000,.1);last=now;fc++;
+ if(now-ft>=1000){$('fps').textContent=fc;fc=0;ft=now}
+ const r=C.getBoundingClientRect();if(r.width&&(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1))rs();
+ if(S.run){S.a+=dt*.25;for(const p of S.pl){let u=p.u+.6*S.sp*S.dir*p.k*dt;if(u>=TAU){u-=TAU;cross(p)}else if(u<0){u+=TAU;cross(p)}p.u=u}}
+ if(W){X.clearRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*.3,w=R*.38,N=72,V=4,g=[];
+  for(let i=0;i<=N;i++){g[i]=[];for(let j=0;j<=V;j++)g[i][j]=pr(P(i/N*TAU,-1+2*j/V,R,w),cx,cy)}
+  const q=[];for(let i=0;i<N;i++)for(let j=0;j<V;j++){const a=g[i][j],b=g[i+1][j],c=g[i+1][j+1],d=g[i][j+1];q.push([a,b,c,d,(a[2]+b[2]+c[2]+d[2])/4,i])}
+  q.sort((m,n)=>m[4]-n[4]);
+  for(const [a,b,c,d,,i] of q){const h=190+i/N*110;X.beginPath();X.moveTo(a[0],a[1]);X.lineTo(b[0],b[1]);X.lineTo(c[0],c[1]);X.lineTo(d[0],d[1]);X.closePath();
+   X.fillStyle=`hsla(${h},80%,55%,.30)`;X.fill();X.strokeStyle=`hsla(${h},90%,70%,.45)`;X.stroke()}
+  const s0=pr(P(0,-1,R,w),cx,cy),s1=pr(P(0,1,R,w),cx,cy);X.strokeStyle='#fb7185';X.lineWidth=2;X.beginPath();X.moveTo(s0[0],s0[1]);X.lineTo(s1[0],s1[1]);X.stroke();X.lineWidth=1;
+  X.fillStyle='#fb7185';X.font='11px monospace';X.fillText('SEAM (sign flips here)',s1[0]+6,s1[1]-4);
+  for(const p of S.pl){const z=pr(P(p.u,0,R,w),cx,cy),col=p.p>0?'#34d399':p.p<0?'#fb7185':'#9ca3af';X.save();X.beginPath();X.arc(z[0],z[1],p.p?6:4,0,TAU);X.fillStyle=col;X.shadowColor=col;X.shadowBlur=12;X.fill();X.restore()}}
+ $('np').textContent=S.pl.length;$('cx').textContent=S.cx;$('fl').textContent=S.fl;requestAnimationFrame(frame)}
+$('bp').onclick=()=>{S.run=!S.run;$('bp').textContent=S.run?'Pause':'Play';const v=$('vid');if(v.src)S.run?v.play():v.pause()};
+$('br').onclick=()=>{S.dir*=-1;$('br').textContent=S.dir>0?'Reverse overlay':'Forward overlay'};
+$('sp').oninput=e=>{S.sp=+e.target.value;$('spv').textContent=S.sp.toFixed(1)+'x'};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;push(t);S.pl.push({u:Math.random()*TAU,p:t,k:1})});
+$('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$('vid');v.src=URL.createObjectURL(f);v.play().catch(()=>{})};
+reg();requestAnimationFrame(frame);
+// ---------- Mint prep
+let hash='',finfo=null;
+const ids=['mn','md','ma','ml','mu','mr'];
+async function hf(f){if(!(window.crypto&&crypto.subtle))return'';if(f.size>5e8)return'';const b=await f.arrayBuffer(),h=await crypto.subtle.digest('SHA-256',b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('mf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('fi').textContent='Hashing '+f.name+' ...';hash=await hf(f);
+ finfo={name:f.name,type:f.type||'unknown',size:f.size};if(!$('mn').value)$('mn').value=f.name.replace(/\.[^.]+$/,'');
+ $('fi').textContent=f.name+' | '+f.size.toLocaleString()+' bytes | '+(hash?'SHA-256 '+hash.slice(0,16)+'...':'could not hash (too large over 500 MB, or browser blocks it)');bm()};
+function bm(){const at=$('ma').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i<0?{trait_type:l,value:''}:{trait_type:l.slice(0,i).trim(),value:l.slice(i+1).trim()}});
+ const url=$('mu').value.trim(),m={name:$('mn').value.trim(),description:$('md').value.trim(),image:url||'REPLACE_AFTER_UPLOAD',attributes:at,
+  properties:{file_name:finfo?finfo.name:'',file_type:finfo?finfo.type:'',file_size_bytes:finfo?finfo.size:0,sha256:hash,license:$('ml').value.trim(),royalty_suggested_percent:+$('mr').value||0,prepared_utc:new Date().toISOString()}};
+ const ck=[['File hashed (SHA-256)',!!hash],['Name set',!!m.name],['File URL starts with ipfs:// or https://',/^(ipfs:\/\/|https:\/\/)\S+/.test(url)],['License text set',!!m.properties.license]];
+ $('ck').innerHTML=ck.map(c=>`<div class="${c[1]?'ok':'no'}">${c[1]?'PASS':'FAIL'} - ${c[0]}</div>`).join('');
+ const all=ck.every(c=>c[1]);$('rd').innerHTML=all?'<b class="ok">READY for the minting step</b>':'<b class="no">NOT READY</b>';
+ $('mj').textContent=JSON.stringify(m,null,2);return m}
+ids.forEach(i=>$(i).addEventListener('input',bm));
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('mj').textContent);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Copy blocked: select the text'}setTimeout(()=>$('cp').textContent='Copy JSON',1500)};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('mj').textContent],{type:'application/json'}));a.download='metadata.json';a.click()};
+const SV=[
+['OpenSea Studio','EVM chains','Drop: no creator fee, OpenSea keeps 10% of mint sales, buyers pay gas. Open Collection: you pay gas, 1% on later sales. No code.','https://opensea.io'],
+['Manifold','Ethereum chains','"Create something new": 1-of-1s, editions, burn-redeem. Fees: not verified.','https://manifold.xyz'],
+['Rarible','Ethereum, Solana, Robinhood Chain, Polygon','Lists Mint in its navigation. Fees: not verified.','https://rarible.com'],
+['Highlight','Ethereum chains','Command line + software kit, so some technical setup. Fees: not verified.','https://highlight.xyz'],
+['Metaplex Core','Solana','About 0.003 SOL (~$0.20) per asset; needs code (Umi library).','https://www.metaplex.com'],
+['Magic Eden launchpad','Solana','Application-based, not self-serve. Fees: not verified.','https://help.magiceden.io']];
+$('sv').innerHTML=SV.map(s=>`<div class="sv"><b>${s[0]}</b><span class="k">${s[1]}</span><span>${s[2]}</span><a href="${s[3]}" target="_blank" rel="noopener">${s[3].replace('https://','')}</a></div>`).join('');
+bm();
+// ---------- Fractals
+const TY=['Mandelbrot','Julia','Burning Ship','Tricorn','Multibrot 3'];
+const MC=[[-0.743643887037151,0.13182590420533],[-0.7453,0.1127],[-1.25066,0.02012],[-0.16,1.0375],[0.0016437,-0.8224676],[-1.7497,0],[-0.5,0]];
+const JC=[[-0.8,0.156],[-0.4,0.6],[0.285,0.01],[-0.70176,-0.3842],[-0.835,-0.2321],[0.37,0.1],[-0.123,0.745],[0.355,0.355]];
+const BC=[[-1.762,-0.028],[-1.861,-0.004],[-1.75,-0.03],[-1.67,-0.04],[-0.5,-0.5]];
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hs(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
+function pick(seed,at){const r=mul(hs(seed+'#'+at)),R=(a,b)=>a+(b-a)*r(),J=a=>a[Math.floor(r()*a.length)],t=Math.floor(r()*5);
+ const p={t,cc:[R(.5,1.6),R(.5,1.6),R(.5,1.6)],d:[r(),r(),r()],cyc:R(.6,2.2),in:[Math.floor(r()*40),Math.floor(r()*40),Math.floor(r()*60)],cr:0,ci:0,cx:0,cy:0,span:3};
+ if(t==0){const c=J(MC);p.span=Math.pow(10,R(-2.8,.5));p.cx=c[0]+(r()-.5)*p.span*.6;p.cy=c[1]+(r()-.5)*p.span*.6}
+ else if(t==1){const c=J(JC);p.cr=c[0]+(r()-.5)*.008;p.ci=c[1]+(r()-.5)*.008;p.span=R(1.6,3.4)}
+ else if(t==2){const c=J(BC);p.span=Math.pow(10,R(-2,0));p.cx=c[0]+(r()-.5)*p.span*.6;p.cy=c[1]+(r()-.5)*p.span*.6}
+ else if(t==3){p.span=Math.pow(10,R(-1.2,.5));p.cx=-.3+(r()-.5)*.4;p.cy=(r()-.5)*.4}
+ else{p.span=Math.pow(10,R(-1.5,.5));p.cx=(r()-.5)*.3;p.cy=(r()-.5)*.3}
+ p.iter=Math.min(900,250+Math.round(120*Math.log2(3.2/p.span+1)));return p}
+function fr(p,N,D){let esc=0;const jl=p.t==1,L=Math.log(p.t==4?3:2);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const px=p.cx+(x/N-.5)*p.span,py=p.cy+(y/N-.5)*p.span;
+  let zx=jl?px:0,zy=jl?py:0;const cx=jl?p.cr:px,cy=jl?p.ci:py;let n=0;
+  for(;n<p.iter;n++){let nx,ny;
+   if(p.t==2){const ax=Math.abs(zx),ay=Math.abs(zy);nx=ax*ax-ay*ay+cx;ny=2*ax*ay+cy}
+   else if(p.t==4){nx=zx*zx*zx-3*zx*zy*zy+cx;ny=3*zx*zx*zy-zy*zy*zy+cy}
+   else{nx=zx*zx-zy*zy+cx;ny=(p.t==3?-2:2)*zx*zy+cy}
+   zx=nx;zy=ny;if(zx*zx+zy*zy>256)break}
+  const o=(y*N+x)*4;
+  if(n<p.iter){esc++;if(D){const t=(n+1-Math.log(Math.log(zx*zx+zy*zy)/2)/L)*.05*p.cyc;
+   for(let k=0;k<3;k++)D[o+k]=255*(.5+.5*Math.cos(TAU*(p.cc[k]*t+p.d[k])));D[o+3]=255}}
+  else if(D){D[o]=p.in[0];D[o+1]=p.in[1];D[o+2]=p.in[2];D[o+3]=255}}
+ return esc/(N*N)}
+function choose(seed){let p;for(let a=0;a<12;a++){p=pick(seed,a);const f=fr(p,40,null);if(f>.08&&f<.96)return p}return p}
+let curSeed='',curP=null;const sent=[];
+function attrs(){const p=curP;$('fa').value=['Fractal: '+TY[p.t],'Seed: '+curSeed,'Iterations: '+p.iter,'Zoom: '+(3.2/p.span).toFixed(1)+'x','Color cycles: '+p.cyc.toFixed(2),'Palette phase: '+p.d.map(v=>v.toFixed(2)).join('/'),'Generator: mobius_mint v2'].join('\n')}
+function draw(seed){seed=(seed||'').trim()||Math.random().toString(36).slice(2,8);curSeed=seed;$('fs').value=seed;$('fst').textContent='Rendering...';
+ setTimeout(()=>{const N=+$('fz').value,cv=$('fc'),t0=performance.now();cv.width=cv.height=N;curP=choose(seed);const g=cv.getContext('2d'),im=g.createImageData(N,N);fr(curP,N,im.data);g.putImageData(im,0,0);
+  $('fst').textContent=TY[curP.t]+' | '+N+'x'+N+' px | '+Math.round(performance.now()-t0)+' ms';attrs()},20)}
+function roll(){const T=$('ft');T.innerHTML='';for(let i=0;i<6;i++){const s=Math.random().toString(36).slice(2,8),c=document.createElement('canvas');c.width=c.height=96;c.title=s;const g=c.getContext('2d'),im=g.createImageData(96,96);fr(choose(s),96,im.data);g.putImageData(im,0,0);c.onclick=()=>draw(s);T.appendChild(c)}}
+$('frn').onclick=()=>draw($('fs').value);$('fro').onclick=roll;$('fz').onchange=()=>draw(curSeed);
+$('fsend').onclick=()=>$('fc').toBlob(async b=>{const h=await hf(b);hash=h;finfo={name:'fractal-'+curSeed+'.png',type:'image/png',size:b.size};
+ $('mn').value='Fractal '+curSeed;$('md').value='Generative fractal art ('+TY[curP.t]+'), seed '+curSeed+'.';$('ma').value=$('fa').value;
+ const dup=sent.includes(h);sent.push(h);$('fi').textContent=finfo.name+' | '+b.size.toLocaleString()+' bytes | SHA-256 '+h.slice(0,16)+'... | '+(dup?'IDENTICAL to an image already sent this session':'not identical to any image sent this session');
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=finfo.name;a.click();bm();tab(2)},'image/png');
+roll();draw('');
+</script></body></html>
